@@ -13,7 +13,6 @@ class PilotageServiceTests(TestCase):
     def setUp(self):
         self.manager = User.objects.create_user(
             email="manager@test.com",
-            ******,
             full_name="Manager",
             role=User.Role.RESPONSABLE,
         )
@@ -58,7 +57,6 @@ class PilotageModelHistoryTests(TestCase):
     def setUp(self):
         manager = User.objects.create_user(
             email="manager2@test.com",
-            ******,
             full_name="Manager 2",
             role=User.Role.RESPONSABLE,
         )
@@ -74,8 +72,16 @@ class PilotageModelHistoryTests(TestCase):
         )
 
     def test_escalation_history_ordering(self):
-        EscalationHistory.objects.create(order=self.order, week_start=timezone.localdate(), level=CustomerOrder.EscalationLevel.P2)
-        EscalationHistory.objects.create(order=self.order, week_start=timezone.localdate() - timedelta(days=7), level=CustomerOrder.EscalationLevel.P3)
+        EscalationHistory.objects.create(
+            order=self.order,
+            week_start=timezone.localdate(),
+            level=CustomerOrder.EscalationLevel.P2,
+        )
+        EscalationHistory.objects.create(
+            order=self.order,
+            week_start=timezone.localdate() - timedelta(days=7),
+            level=CustomerOrder.EscalationLevel.P3,
+        )
 
         ordered_levels = list(self.order.escalation_history.values_list("level", flat=True))
         self.assertEqual(ordered_levels, [CustomerOrder.EscalationLevel.P3, CustomerOrder.EscalationLevel.P2])

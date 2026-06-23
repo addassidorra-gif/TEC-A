@@ -98,3 +98,9 @@ Après le premier déploiement avec une base PostgreSQL, exécuter une seule foi
 ```bash
 python manage.py seed_demo_data
 ```
+
+## 8. Référence Power BI (assurance qualité)
+
+Pour sécuriser la qualité des dashboards Power BI (source, modèle, DAX, contrôle, publication, sécurité, maintenance), consulter :
+
+- [POWER_BI_ASSURANCE_CHECKLIST.md](POWER_BI_ASSURANCE_CHECKLIST.md)

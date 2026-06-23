@@ -8,6 +8,9 @@
 
 ## 🎯 Quick Navigation
 
+### "Je veux fiabiliser mes dashboards Power BI"
+👉 Read: [POWER_BI_ASSURANCE_CHECKLIST.md](POWER_BI_ASSURANCE_CHECKLIST.md) (5-10 min read)
+
 ### "I want to deploy immediately"
 👉 Read: [QUICK_START_DEPLOY_VERIFY.md](QUICK_START_DEPLOY_VERIFY.md) (5 min read)
 

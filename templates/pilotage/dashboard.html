@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Pilotage commandes | GMAO ENIB{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h2>Dashboard exécutif commandes clients</h2>
+        <p>Indicateurs clés pour anticiper les retards et piloter les commandes critiques.</p>
+    </div>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card"><span>OTD</span><strong>{{ otd }}%</strong></div>
+    <div class="stat-card"><span>IRM (jours)</span><strong>{{ irm }}</strong></div>
+    <div class="stat-card"><span>COLLAB moyen (jours)</span><strong>{{ collab }}</strong></div>
+    <div class="stat-card"><span>RMA ouvertes</span><strong>{{ open_rma_count }}</strong></div>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card"><span>ESCAL P1</span><strong>{{ escal_counts.P1 }}</strong></div>
+    <div class="stat-card"><span>ESCAL P2</span><strong>{{ escal_counts.P2 }}</strong></div>
+    <div class="stat-card"><span>ESCAL P3</span><strong>{{ escal_counts.P3 }}</strong></div>
+    <div class="stat-card"><span>Taux respect ESCAL</span><strong>{{ escal_compliance }}%</strong></div>
+</div>
+
+<div class="dashboard-grid">
+    <div class="card">
+        <div class="card-header">
+            <h3>Centre d'alerte</h3>
+            <a href="{% url 'pilotage:critical_orders' %}">Voir toutes les commandes</a>
+        </div>
+        <ul>
+            <li>Commandes à risque : <strong>{{ risk_orders }}</strong></li>
+            <li>Commandes en retard : <strong>{{ late_orders }}</strong></li>
+            <li>RMA ouvertes : <strong>{{ open_rma_count }}</strong></li>
+        </ul>
+        <p>Causes de retards : Production {{ delay_causes.production }}, Qualité {{ delay_causes.qualite }}, Fournisseur {{ delay_causes.fournisseur }}, Transport {{ delay_causes.transport }}, Client {{ delay_causes.client }}</p>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3>Top commandes critiques</h3>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Commande</th>
+                        <th>Client</th>
+                        <th>ESCAL</th>
+                        <th>Risque</th>
+                        <th>Retard</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in top_critical_orders %}
+                        <tr>
+                            <td>{{ order.order_number }}</td>
+                            <td>{{ order.customer.name }}</td>
+                            <td>{{ order.current_escalation }}</td>
+                            <td>{{ order.risk_score }}</td>
+                            <td>{{ order.delay_days }} j</td>
+                        </tr>
+                    {% empty %}
+                        <tr><td colspan="5" class="empty-state">Aucune commande disponible.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

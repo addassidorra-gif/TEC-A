@@ -7,6 +7,7 @@ urlpatterns = [
     path("", include("users.urls")),
     path("", include("equipment.urls")),
     path("", include("maintenance.urls")),
+    path("", include("pilotage.urls")),
     path("api/", include("users.api_urls")),
     path("api/", include("equipment.api_urls")),
     path("api/", include("maintenance.api_urls")),

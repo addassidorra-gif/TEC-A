@@ -97,6 +97,7 @@ INSTALLED_APPS = [
     "users",
     "equipment",
     "maintenance",
+    "pilotage",
 ]
 
 MIDDLEWARE = [

@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Commandes critiques | GMAO ENIB{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h2>Centre d'alerte commandes critiques</h2>
+        <p>Priorisation automatique selon ESCAL, retard, RMA et COLLAB.</p>
+    </div>
+</div>
+
+<form method="get" class="filters" style="grid-template-columns: repeat(5, minmax(140px, 1fr)) auto;">
+    <select class="form-control" name="customer">
+        <option value="">Tous les clients</option>
+        {% for customer in customers %}
+            <option value="{{ customer.id }}" {% if filters.customer == customer.id|stringformat:'s' %}selected{% endif %}>{{ customer.name }}</option>
+        {% endfor %}
+    </select>
+    <select class="form-control" name="program">
+        <option value="">Tous les programmes</option>
+        {% for program in programs %}
+            <option value="{{ program.id }}" {% if filters.program == program.id|stringformat:'s' %}selected{% endif %}>{{ program.name }}</option>
+        {% endfor %}
+    </select>
+    <select class="form-control" name="manager">
+        <option value="">Tous les chargés</option>
+        {% for manager in managers %}
+            <option value="{{ manager.id }}" {% if filters.manager == manager.id|stringformat:'s' %}selected{% endif %}>{{ manager.full_name }}</option>
+        {% endfor %}
+    </select>
+    <input class="form-control" type="date" name="period_start" value="{{ filters.period_start }}" />
+    <input class="form-control" type="date" name="period_end" value="{{ filters.period_end }}" />
+    <button class="btn btn-primary" type="submit">Filtrer</button>
+</form>
+
+<div class="card" style="margin-bottom: 20px;">
+    <h3>Alertes automatiques</h3>
+    <p>{{ alert_orders|length }} commande(s) nécessitent une action immédiate.</p>
+</div>
+
+<div class="card">
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Priorité</th>
+                    <th>Commande</th>
+                    <th>Client</th>
+                    <th>Programme</th>
+                    <th>Chargé d'affaires</th>
+                    <th>ESCAL</th>
+                    <th>Retard</th>
+                    <th>RMA</th>
+                    <th>COLLAB</th>
+                    <th>Cause</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                    <tr>
+                        <td><span class="badge {% if order.risk_score >= 8 %}danger{% elif order.risk_score >= 5 %}warning{% else %}dark{% endif %}">{{ order.risk_score }}</span></td>
+                        <td>{{ order.order_number }}</td>
+                        <td>{{ order.customer.name }}</td>
+                        <td>{% if order.program %}{{ order.program.name }}{% else %}-{% endif %}</td>
+                        <td>{{ order.account_manager.full_name }}</td>
+                        <td>{{ order.current_escalation }}</td>
+                        <td>{{ order.delay_days }} j</td>
+                        <td>{% if order.prefetched_rmas %}{{ order.prefetched_rmas|length }}{% else %}0{% endif %}</td>
+                        <td>{{ order.collab_days }} j</td>
+                        <td>{{ order.get_delay_cause_display }}</td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="10" class="empty-state">Aucune commande trouvée.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
